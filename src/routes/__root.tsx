@@ -11,6 +11,14 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import {
+  Header,
+  Footer,
+  StickyMobileBar,
+  FloatingWhatsApp,
+  PopupForm,
+  UrgencyRibbon,
+} from "@/components/site/layout";
 
 function NotFoundComponent() {
   return (
@@ -117,8 +125,23 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SiteLayout>
+        <Outlet />
+      </SiteLayout>
     </QueryClientProvider>
+  );
+}
+
+function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden flex flex-col">
+      <UrgencyRibbon />
+      <Header />
+      <main className="flex-1">{children}</main>
+      <Footer />
+      <StickyMobileBar />
+      <FloatingWhatsApp />
+      <PopupForm />
+    </div>
   );
 }
