@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import logoAsset from "@/assets/elevators-logo.png.asset.json";
 import { CALL_LINK, WA_LINK, PHONE_DISPLAY, EMAIL, ADDRESS, SCHOOL_NAME } from "@/lib/site";
 
-
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/programs", label: "Programs" },
@@ -37,65 +36,80 @@ export function UrgencyRibbon() {
 }
 
 export function Header() {
+  const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-md bg-navy-deep/95 border-b-2 border-gold/30 shadow-[0_4px_30px_-10px_rgba(0,0,0,0.5)]">
-      {/* Top row: brand + call CTA */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 backdrop-blur-md bg-navy-deep/90 border-b border-white/10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 grid grid-cols-[minmax(0,1fr)_auto] sm:flex sm:justify-between items-center gap-3">
         <Link to="/" className="flex min-w-0 items-center gap-2.5">
-          <img src={logoAsset.url} alt={`${SCHOOL_NAME} logo`} className="size-11 shrink-0 rounded-lg ring-2 ring-gold/40" />
+          <img src={logoAsset.url} alt={`${SCHOOL_NAME} logo`} className="size-10 shrink-0 rounded-lg" />
           <div className="leading-tight min-w-0">
-            <div className="font-display font-extrabold text-white text-sm sm:text-base tracking-tight truncate">
+            <div className="font-display font-extrabold text-white text-xs sm:text-sm tracking-tight truncate">
               THE ELEVATORS
             </div>
-            <div className="text-[10px] sm:text-xs text-gold font-semibold tracking-[0.2em] truncate">
+            <div className="text-[10px] text-gold font-semibold tracking-[0.2em] truncate">
               SCHOOLING SYSTEM
             </div>
           </div>
         </Link>
 
-        <a
-          href={CALL_LINK}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-urgent text-white px-3 sm:px-5 py-2 text-xs sm:text-sm font-bold glow-red hover:scale-105 transition"
-        >
-          <Phone className="size-4" />
-          <span className="hidden xs:inline sm:inline">Call Now</span>
-        </a>
+        <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-white/85">
+          {NAV.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className="hover:text-gold transition"
+              activeProps={{ className: "text-gold" }}
+              activeOptions={{ exact: true }}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={CALL_LINK}
+            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-urgent text-white px-4 py-2 text-sm font-bold glow-red hover:scale-105 transition"
+          >
+            <Phone className="size-4" /> Call
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle navigation"
+            className="md:hidden size-10 grid place-items-center rounded-lg bg-white/10 text-white"
+          >
+            <span className="sr-only">Menu</span>
+            <div className="space-y-1.5">
+              <span className="block h-0.5 w-5 bg-current" />
+              <span className="block h-0.5 w-5 bg-current" />
+              <span className="block h-0.5 w-5 bg-current" />
+            </div>
+          </button>
+        </div>
       </div>
 
-      {/* Second row: page navigation, scrollable on mobile */}
-      <nav
-        aria-label="Primary"
-        className="border-t border-white/10 bg-navy/60"
-      >
-        <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-          <ul className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+      {open && (
+        <div className="md:hidden border-t border-white/10 bg-navy-deep">
+          <nav className="px-4 py-3 grid gap-1 text-sm font-semibold text-white">
             {NAV.map((n) => (
-              <li key={n.to} className="shrink-0">
-                <Link
-                  to={n.to}
-                  className="relative inline-flex items-center px-3 sm:px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white/75 hover:text-gold transition whitespace-nowrap"
-                  activeProps={{ className: "text-gold" }}
-                  inactiveProps={{ className: "text-white/75" }}
-                  activeOptions={{ exact: true }}
-                >
-                  {({ isActive }) => (
-                    <>
-                      {n.label}
-                      {isActive && (
-                        <span className="absolute inset-x-3 sm:inset-x-4 -bottom-px h-0.5 bg-gold rounded-full" />
-                      )}
-                    </>
-                  )}
-                </Link>
-              </li>
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className="px-3 py-2.5 rounded-lg hover:bg-white/10"
+                activeProps={{ className: "text-gold bg-white/5" }}
+                activeOptions={{ exact: true }}
+              >
+                {n.label}
+              </Link>
             ))}
-          </ul>
+          </nav>
         </div>
-      </nav>
+      )}
     </header>
   );
 }
-
 
 export function Footer() {
   return (

@@ -39,63 +39,67 @@ function HomePage() {
 
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-deep">
-      {/* BLUE-dominant background */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,_#0d2a6b_0%,_#071A3A_55%,_#040f24_100%)]" />
-      {/* Subtle dot pattern */}
-      <div className="absolute inset-0 opacity-[0.18] [background-image:radial-gradient(circle_at_1px_1px,_var(--gold)_1px,_transparent_0)] [background-size:28px_28px]" />
-      {/* Glow blobs */}
-      <div className="absolute -top-40 -right-40 size-[28rem] rounded-full bg-gold/25 blur-3xl" />
-      <div className="absolute -bottom-32 -left-32 size-96 rounded-full bg-blue-500/30 blur-3xl" />
+    <section className="relative isolate overflow-hidden">
+      <img
+        src={heroImg}
+        alt="Happy students at The Elevators Schooling System"
+        width={1600}
+        height={1024}
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/70 to-navy-deep/95" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy/70 to-transparent" />
+      <div className="absolute -top-32 -right-32 size-96 rounded-full bg-gold/30 blur-3xl" />
+      <div className="absolute bottom-0 -left-32 size-96 rounded-full bg-urgent/20 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
-        {/* Text column */}
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5 mb-6">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-24 sm:pt-24 sm:pb-32 lg:pt-32 lg:pb-40">
+        <div className="max-w-3xl">
+          <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-urgent text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider glow-red">
-              <Clock className="size-3.5" /> Limited Seats
+              <Clock className="size-3.5" /> Limited Seats Available
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gold text-navy-deep px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider">
               <Sparkles className="size-3.5" /> Admissions 2026
             </span>
           </div>
 
-          <h1 className="font-display font-black text-white text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.95] tracking-tight">
+          <h1 className="font-display font-black text-white text-5xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-tight">
             ADMISSION
             <br />
-            <span className="text-gold drop-shadow-[0_4px_30px_rgba(255,199,44,0.45)]">OPEN</span>
+            <span className="text-gold drop-shadow-[0_4px_30px_rgba(255,199,44,0.4)]">OPEN</span>
           </h1>
-          <p className="mt-5 text-lg sm:text-2xl text-white/90 font-semibold">
+          <p className="mt-5 text-xl sm:text-2xl text-white/90 font-semibold">
             Montessori to <span className="text-gold">Grade IX</span> · Cambridge Curriculum
           </p>
 
-          <div className="mt-8 inline-flex items-center gap-4 rounded-2xl bg-white/5 backdrop-blur-md border border-gold/40 p-3 sm:p-4 pr-5 sm:pr-6 max-w-full">
-            <div className="relative grid place-items-center size-16 sm:size-20 shrink-0 rounded-full bg-gradient-gold text-navy-deep font-black text-center leading-none animate-floaty shadow-[0_10px_40px_-5px_rgba(255,199,44,0.6)]">
+          <div className="mt-8 inline-flex items-center gap-4 rounded-2xl bg-white/10 backdrop-blur-md border border-gold/40 p-4 pr-6">
+            <div className="relative grid place-items-center size-20 shrink-0 rounded-full bg-gradient-gold text-navy-deep font-black text-center leading-none animate-floaty shadow-[0_10px_40px_-5px_rgba(255,199,44,0.6)]">
               <div>
-                <div className="text-xl sm:text-2xl">50%</div>
-                <div className="text-[9px] sm:text-[10px] tracking-widest">OFF</div>
+                <div className="text-2xl">50%</div>
+                <div className="text-[10px] tracking-widest">OFF</div>
               </div>
             </div>
             <div className="min-w-0">
-              <div className="text-[10px] sm:text-xs uppercase tracking-widest text-gold font-bold">Special Offer</div>
-              <div className="text-white font-bold text-base sm:text-xl">50% Admission Discount</div>
-              <div className="text-white/70 text-xs sm:text-sm">Apply within 7 days to lock in</div>
+              <div className="text-xs uppercase tracking-widest text-gold font-bold">Special Offer</div>
+              <div className="text-white font-bold text-lg sm:text-xl">50% Admission Discount</div>
+              <div className="text-white/70 text-sm">Apply within 7 days to lock in</div>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <a
               href={CALL_LINK}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-urgent text-white px-5 sm:px-7 py-4 text-sm sm:text-lg font-extrabold glow-red hover:scale-[1.03] transition"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-urgent text-white px-7 py-4 text-base sm:text-lg font-extrabold glow-red hover:scale-[1.03] transition"
             >
-              <Phone className="size-5 shrink-0" />
+              <Phone className="size-5" />
               <span className="truncate">Call {PHONE_DISPLAY}</span>
+              <ChevronRight className="size-5 group-hover:translate-x-1 transition shrink-0" />
             </a>
             <a
               href={WA_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold text-navy-deep px-5 sm:px-7 py-4 text-sm sm:text-lg font-extrabold glow-gold hover:scale-[1.03] transition"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-gold text-navy-deep px-7 py-4 text-base sm:text-lg font-extrabold glow-gold hover:scale-[1.03] transition"
             >
               <MessageCircle className="size-5" />
               WhatsApp Inquiry
@@ -111,39 +115,14 @@ function Hero() {
             ].map((s) => (
               <div key={s.l} className="text-center">
                 <div className="text-2xl sm:text-3xl font-black text-gold">{s.n}</div>
-                <div className="text-[10px] sm:text-xs text-white/70 uppercase tracking-wider">{s.l}</div>
+                <div className="text-xs text-white/70 uppercase tracking-wider">{s.l}</div>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Image column — blue framed photo card */}
-        <div className="relative hidden lg:block">
-          <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-gold/40 via-blue-500/30 to-gold/10 blur-2xl" />
-          <div className="relative rounded-[1.75rem] overflow-hidden border-4 border-gold/60 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
-            <img
-              src={heroImg}
-              alt="Happy students at The Elevators Schooling System"
-              width={800}
-              height={900}
-              className="w-full h-[520px] object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/40 via-transparent to-transparent" />
-            {/* Floating badge */}
-            <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-navy-deep/90 backdrop-blur text-gold px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider border border-gold/40">
-              <Sparkles className="size-3.5" /> Campus Life
-            </div>
-          </div>
-          {/* Decorative sticker */}
-          <div className="absolute -bottom-6 -left-6 rounded-2xl bg-gradient-gold text-navy-deep px-5 py-4 shadow-2xl animate-floaty">
-            <div className="text-3xl font-black leading-none">A+</div>
-            <div className="text-[10px] font-bold uppercase tracking-wider">Top Results</div>
           </div>
         </div>
       </div>
     </section>
   );
-
 }
 
 function OfferBand() {
