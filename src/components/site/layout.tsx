@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import logoAsset from "@/assets/elevators-logo.png.asset.json";
 import { CALL_LINK, WA_LINK, PHONE_DISPLAY, EMAIL, ADDRESS, SCHOOL_NAME } from "@/lib/site";
 
+
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/programs", label: "Programs" },
