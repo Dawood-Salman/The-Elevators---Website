@@ -89,6 +89,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Admission open at The Elevators Schooling System — Montessori to Grade IX. Cambridge curriculum. 50% admission discount. Limited seats." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "The Elevators Schooling System | Admissions Open" },
+      { name: "twitter:title", content: "The Elevators Schooling System | Admissions Open" },
+      { property: "og:description", content: "Admission open at The Elevators Schooling System — Montessori to Grade IX. Cambridge curriculum. 50% admission discount. Limited seats." },
+      { name: "twitter:description", content: "Admission open at The Elevators Schooling System — Montessori to Grade IX. Cambridge curriculum. 50% admission discount. Limited seats." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/75c69caa-42c9-428d-9780-4dc761dad16a/id-preview-7f78ecf1--f9d59df7-a288-4654-8cbe-553d23634e89.lovable.app-1782069820615.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/75c69caa-42c9-428d-9780-4dc761dad16a/id-preview-7f78ecf1--f9d59df7-a288-4654-8cbe-553d23634e89.lovable.app-1782069820615.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
